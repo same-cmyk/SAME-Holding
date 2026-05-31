@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="SAME Holding Co — a UK-based holding company building purposeful ventures across research, training, healthcare, and beyond." />
+<title>SAME Holding Co — Building Tomorrow's Ventures</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Ubuntu:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --purple: #4C4C76;
+    --purple-dark: #2E2E4C;
+    --purple-deep: #1A1A2E;
+    --purple-light: #7A7AAA;
+    --purple-pale: #EEEEF7;
+    --accent: #6B6B9E;
+    --off-white: #F8F8FC;
+    --warm-mid: #E8E8F2;
+    --text-mid: #7878A0;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Ubuntu', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background-color: var(--off-white);
+    color: var(--purple-deep);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 4rem;
+    background: rgba(248,248,252,0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(76,76,118,0.12);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+  }
+
+  /* SVG logo mark */
+  .logo-mark {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+  }
+
+  .logo-text-wrap {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+  .logo-title {
+    font-family: var(--sans);
+    font-size: 1.05rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--purple-deep);
+    text-transform: uppercase;
+  }
+  .logo-sub {
+    font-size: 0.55rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--purple-light);
+    font-weight: 300;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+    align-items: center;
+  }
+  .nav-links a {
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 400;
+    color: var(--text-mid);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--purple-dark); }
+
+  .nav-cta {
+    font-size: 0.75rem !important;
+    letter-spacing: 0.1em !important;
+    font-weight: 500 !important;
+    color: var(--off-white) !important;
+    background: var(--purple-dark) !important;
+    padding: 0.5rem 1.25rem !important;
+    border-radius: 3px !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--purple-deep) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 64px;
+    background: var(--off-white);
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 4rem;
+    width: 100%;
+    max-width: 100%;
+    background: var(--off-white);
+  }
+
+  .hero-headline {
+    font-family: var(--serif);
+    font-size: clamp(3.5rem, 7vw, 6.5rem);
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--purple-deep);
+    margin-bottom: 2rem;
+    max-width: 900px;
+  }
+  .hero-headline em {
+    font-style: italic;
+    color: var(--purple);
+  }
+
+  .hero-body {
+    font-size: 1rem;
+    color: var(--text-mid);
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    line-height: 1.9;
+  }
+
+  .hero-eyebrow {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+
+  .btn-primary {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--off-white);
+    background: var(--purple-dark);
+    padding: 0.8rem 2rem;
+    border-radius: 3px;
+    text-decoration: none;
+    transition: background 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--purple-deep); }
+
+  .btn-ghost {
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 400;
+    color: var(--purple);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    border-bottom: 1px solid var(--purple-light);
+    padding-bottom: 2px;
+    transition: color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--purple-dark); }
+
+  .hero-tag-row {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+  .hero-tag {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--purple-pale);
+    color: var(--purple);
+    padding: 0.3rem 0.9rem;
+    border-radius: 2px;
+    font-weight: 400;
+  }
+
+  .hero-right {
+    background: var(--purple-dark);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 4rem 3.5rem;
+  }
+
+  .hero-dots {
+    position: absolute;
+    inset: 0;
+    opacity: 0.07;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.8) 1.5px, transparent 1.5px);
+    background-size: 28px 28px;
+  }
+
+  .hero-right-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-right-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    font-weight: 400;
+    margin-bottom: 2rem;
+  }
+
+  .hero-stat-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .hero-stat {
+    padding: 1.5rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+  }
+  .hero-stat:first-child { border-top: 1px solid rgba(255,255,255,0.08); }
+
+  .hero-stat-num {
+    font-family: var(--serif);
+    font-size: 2.6rem;
+    font-weight: 500;
+    color: #fff;
+    line-height: 1;
+    min-width: 80px;
+  }
+  .hero-stat-label {
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.45);
+    font-weight: 300;
+    line-height: 1.4;
+  }
+
+  .hero-rps-link {
+    margin-top: 2.5rem;
+    padding: 1.25rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .hero-rps-link:hover { background: rgba(255,255,255,0.09); }
+  .hero-rps-link-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    font-weight: 400;
+    margin-bottom: 0.3rem;
+  }
+  .hero-rps-link-name {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #fff;
+  }
+  .hero-rps-arrow {
+    font-size: 1.2rem;
+    color: rgba(255,255,255,0.3);
+  }
+
+  /* ── STRIP ── */
+  .strip {
+    background: var(--purple-deep);
+    padding: 0.9rem 4rem;
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    overflow: hidden;
+  }
+  .strip-item {
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    font-weight: 400;
+    white-space: nowrap;
+  }
+  .strip-sep {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    flex-shrink: 0;
+  }
+
+  /* ── VENTURES ── */
+  .section {
+    padding: 7rem 4rem;
+  }
+
+  .section-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 1.5rem;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(1.9rem, 3vw, 2.8rem);
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--purple-deep);
+    margin-bottom: 1rem;
+  }
+
+  .section-subtitle {
+    font-size: 0.9rem;
+    color: var(--text-mid);
+    max-width: 520px;
+    font-weight: 300;
+    margin-bottom: 3.5rem;
+    line-height: 1.8;
+  }
+
+  .ventures-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .venture-card {
+    background: #fff;
+    padding: 2.25rem 1.75rem;
+    border: 1px solid var(--warm-mid);
+    border-radius: 3px;
+    transition: border-color 0.25s, box-shadow 0.25s;
+    position: relative;
+  }
+  .venture-card:hover {
+    border-color: var(--purple-light);
+    box-shadow: 0 4px 24px rgba(76,76,118,0.08);
+  }
+
+  .venture-num {
+    font-family: var(--serif);
+    font-size: 0.85rem;
+    color: var(--purple-light);
+    opacity: 0.6;
+    margin-bottom: 1.25rem;
+    font-weight: 400;
+  }
+
+  .venture-name {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--purple-deep);
+  }
+
+  .venture-full {
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: var(--text-mid);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    font-weight: 400;
+  }
+
+  .venture-desc {
+    font-size: 0.87rem;
+    color: var(--text-mid);
+    font-weight: 300;
+    line-height: 1.75;
+    margin-bottom: 1.5rem;
+  }
+
+  .venture-link {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--purple);
+    text-decoration: none;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: color 0.2s;
+  }
+  .venture-link:hover { color: var(--purple-dark); }
+
+  /* ── VENTURE MAIN CARD ── */
+  .venture-main-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    background: #fff;
+    border: 1px solid var(--warm-mid);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .venture-main-left {
+    padding: 3rem;
+    border-right: 1px solid var(--warm-mid);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .venture-main-num {
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    font-weight: 400;
+    margin-bottom: 1.25rem;
+  }
+
+  .venture-main-name {
+    font-family: var(--serif);
+    font-size: 2.4rem;
+    font-weight: 600;
+    color: var(--purple-deep);
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+  }
+
+  .venture-main-full {
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: var(--text-mid);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+  }
+
+  .venture-main-desc {
+    font-size: 0.9rem;
+    color: var(--text-mid);
+    font-weight: 300;
+    line-height: 1.85;
+    flex: 1;
+    margin-bottom: 1.75rem;
+  }
+
+  .venture-main-right {
+    padding: 3rem;
+    background: var(--purple-pale);
+  }
+
+  .venture-services-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 1.75rem;
+  }
+
+  .venture-services-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .service-item {
+    padding-left: 1rem;
+    border-left: 2px solid rgba(76,76,118,0.2);
+    transition: border-color 0.2s;
+  }
+  .service-item:hover { border-color: var(--purple); }
+
+  .service-name {
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--purple-deep);
+    margin-bottom: 0.4rem;
+  }
+
+  .service-desc {
+    font-size: 0.8rem;
+    color: var(--text-mid);
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 900px) {
+    .venture-main-card { grid-template-columns: 1fr; }
+    .venture-main-left { border-right: none; border-bottom: 1px solid var(--warm-mid); padding: 2rem 1.5rem; }
+    .venture-main-right { padding: 2rem 1.5rem; }
+    .venture-services-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── ABOUT ── */
+  .about-section {
+    background: var(--purple-deep);
+    color: #fff;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .about-left {
+    padding: 7rem 4rem;
+    border-right: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .about-eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    font-weight: 400;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .about-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 1.5rem;
+    height: 1px;
+    background: rgba(255,255,255,0.3);
+  }
+
+  .about-title {
+    font-family: var(--serif);
+    font-size: clamp(1.9rem, 3vw, 2.8rem);
+    font-weight: 500;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+  .about-title em { font-style: italic; color: rgba(255,255,255,0.55); }
+
+  .about-body {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.45);
+    font-weight: 300;
+    line-height: 1.9;
+    max-width: 400px;
+    margin-bottom: 1.25rem;
+  }
+
+  .about-cta {
+    display: inline-block;
+    margin-top: 0.75rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 0.7rem 1.6rem;
+    border-radius: 3px;
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .about-cta:hover { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.35); }
+
+  .about-right {
+    padding: 7rem 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2rem;
+  }
+
+  .value-item {
+    padding-left: 1.5rem;
+    border-left: 2px solid rgba(255,255,255,0.12);
+    transition: border-color 0.2s;
+  }
+  .value-item:hover { border-color: rgba(255,255,255,0.4); }
+  .value-title {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 0.4rem;
+  }
+  .value-text {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.38);
+    font-weight: 300;
+    line-height: 1.75;
+  }
+
+  /* ── PILLARS ── */
+  .pillars-section {
+    padding: 7rem 4rem;
+    background: var(--purple-pale);
+  }
+
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+
+  .pillar-card {
+    background: var(--off-white);
+    padding: 2.5rem;
+    border-radius: 3px;
+    border: 1px solid rgba(76,76,118,0.08);
+  }
+
+  .pillar-num {
+    font-family: var(--serif);
+    font-size: 3rem;
+    font-weight: 400;
+    color: var(--purple-pale);
+    line-height: 1;
+    margin-bottom: 1rem;
+    /* darker version for contrast */
+    -webkit-text-stroke: 1px var(--warm-mid);
+    text-stroke: 1px var(--warm-mid);
+  }
+
+  .pillar-title {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    color: var(--purple-deep);
+  }
+
+  .pillar-text {
+    font-size: 0.87rem;
+    color: var(--text-mid);
+    font-weight: 300;
+    line-height: 1.8;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--purple-deep);
+    color: #fff;
+    padding: 5rem 4rem 2rem;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2.2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 4rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+
+  .footer-logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+  .footer-brand-title {
+    font-size: 1.05rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #fff;
+  }
+  .footer-brand-sub {
+    font-size: 0.52rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    font-weight: 300;
+  }
+
+  .footer-desc {
+    font-size: 0.83rem;
+    color: rgba(255,255,255,0.3);
+    font-weight: 300;
+    line-height: 1.8;
+    max-width: 280px;
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-address {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.22);
+    font-weight: 300;
+    line-height: 1.8;
+    font-style: normal;
+  }
+
+  .footer-col-title {
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    font-weight: 500;
+    margin-bottom: 1.25rem;
+  }
+
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 0.65rem; }
+  .footer-links a {
+    font-size: 0.83rem;
+    color: rgba(255,255,255,0.32);
+    text-decoration: none;
+    font-weight: 300;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: rgba(255,255,255,0.75); }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .footer-copy {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.18);
+    font-weight: 300;
+  }
+  .footer-social {
+    display: flex;
+    gap: 1.5rem;
+  }
+  .footer-social a {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.25);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-social a:hover { color: rgba(255,255,255,0.65); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 5rem 1.5rem 3rem; }
+    .hero-right { min-height: 50vh; padding: 3rem 1.5rem; }
+    .section { padding: 4rem 1.5rem; }
+    .ventures-grid { grid-template-columns: 1fr; }
+    .about-section { grid-template-columns: 1fr; }
+    .about-left, .about-right { padding: 4rem 1.5rem; }
+    .pillars-section { padding: 4rem 1.5rem; }
+    .pillars-grid { grid-template-columns: 1fr; }
+    footer { padding: 3rem 1.5rem 1.5rem; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .strip { padding: 0.9rem 1.5rem; gap: 1.5rem; }
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-eyebrow { animation: fadeUp 0.65s ease both 0.1s; }
+  .hero-headline { animation: fadeUp 0.65s ease both 0.22s; }
+  .hero-body     { animation: fadeUp 0.65s ease both 0.34s; }
+  .hero-actions  { animation: fadeUp 0.65s ease both 0.46s; }
+  .hero-tag-row  { animation: fadeUp 0.65s ease both 0.52s; }
+  .hero-right-content { animation: fadeUp 0.65s ease both 0.3s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <!-- simplified logo mark matching the SAME RPS people/stars motif -->
+    <svg class="logo-mark" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="21" cy="21" r="20" fill="#2E2E4C" opacity="0.08"/>
+      <!-- central figure -->
+      <circle cx="21" cy="15" r="4" fill="#2E2E4C"/>
+      <path d="M13 34 Q13 26 21 26 Q29 26 29 34" stroke="#2E2E4C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <!-- stars -->
+      <circle cx="10" cy="12" r="1.5" fill="#4C4C76"/>
+      <circle cx="32" cy="12" r="1.5" fill="#4C4C76"/>
+      <circle cx="21" cy="6"  r="1.5" fill="#4C4C76"/>
+      <circle cx="8"  cy="22" r="1.2" fill="#7A7AAA"/>
+      <circle cx="34" cy="22" r="1.2" fill="#7A7AAA"/>
+      <circle cx="14" cy="7"  r="1.1" fill="#7A7AAA"/>
+      <circle cx="28" cy="7"  r="1.1" fill="#7A7AAA"/>
+    </svg>
+    <div class="logo-text-wrap">
+      <span class="logo-title">SAME Holding</span>
+      <span class="logo-sub">sameholding.co.uk</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#ventures">Ventures</a></li>
+    <li><a href="#story">Our Story</a></li>
+    <li><a href="#pillars">Pillars</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <span class="hero-eyebrow">UK Holding Company</span>
+    <h1 class="hero-headline">
+      Building Ventures<br />That <em>Matter.</em>
+    </h1>
+    <p class="hero-body">
+      SAME Holding Co is a UK-based holding company stewarding a portfolio of purposeful ventures across research, training, healthcare, and strategic development — with reach across South Asia and the MENA region.
+    </p>
+    <div class="hero-actions">
+      <a href="#ventures" class="btn-primary">Explore Our Ventures</a>
+      <a href="#story" class="btn-ghost">Our Story →</a>
+    </div>
+    <div class="hero-tag-row">
+      <span class="hero-tag">South Asia</span>
+      <span class="hero-tag">Middle East</span>
+      <span class="hero-tag">Research</span>
+      <span class="hero-tag">Training</span>
+      <span class="hero-tag">Healthcare</span>
+    </div>
+  </div>
+
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <span class="strip-item">Research &amp; Planning</span>
+  <span class="strip-sep"></span>
+  <span class="strip-item">Healthcare Training</span>
+  <span class="strip-sep"></span>
+  <span class="strip-item">CPD Certified</span>
+  <span class="strip-sep"></span>
+  <span class="strip-item">South Asia &amp; MENA</span>
+  <span class="strip-sep"></span>
+  <span class="strip-item">Strategic Development</span>
+  <span class="strip-sep"></span>
+  <span class="strip-item">London Headquartered</span>
+</div>
+
+<!-- VENTURES -->
+<section class="section" id="ventures">
+  <p class="section-label">Our Portfolio</p>
+  <h2 class="section-title">Ventures Under the SAME Group</h2>
+  <p class="section-subtitle">SAME Holding Co's current flagship venture is SAME RPS — a CPD-certified research and training organisation operating across South Asia and the MENA region.</p>
+
+  <div style="display:flex;flex-direction:column;gap:1.5rem;">
+
+  <!-- Venture 01: SAME RPS -->
+  <div class="venture-main-card">
+    <div class="venture-main-left">
+      <div class="venture-main-num">Venture 01</div>
+      <div class="venture-main-name">SAME RPS</div>
+      <div class="venture-main-full">South Asia Middle East Research &amp; Planning Services</div>
+      <p class="venture-main-desc">A UK-based, CPD-certified research and training organisation specialising in the coordination, development, and training of healthcare workers — specifically doctors, nurses, and paramedics — across South Asia and the MENA region.</p>
+      <a href="https://samerps.com" target="_blank" rel="noopener" class="btn-primary" style="margin-top:0.5rem;">Visit samerps.com ↗</a>
+    </div>
+    <div class="venture-main-right">
+      <div class="venture-services-label">Services &amp; Divisions</div>
+      <div class="venture-services-grid">
+        <div class="service-item">
+          <div class="service-name">Healthcare Training</div>
+          <p class="service-desc">CPD-accredited programmes for doctors, nurses, and paramedics to meet international clinical benchmarks.</p>
+        </div>
+        <div class="service-item">
+          <div class="service-name">Research &amp; Planning</div>
+          <p class="service-desc">Evidence-based research coordination and strategic planning services for healthcare authorities and institutions.</p>
+        </div>
+        <div class="service-item">
+          <div class="service-name">Disaster Management</div>
+          <p class="service-desc">Supporting national agencies such as NDMA and NCOC with procurement and crisis response planning.</p>
+        </div>
+        <div class="service-item">
+          <div class="service-name">Strategic Empowerment</div>
+          <p class="service-desc">Capacity-building and leadership development initiatives across South Asia and the wider MENA corridor.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Venture 02: SAME Housing -->
+  <div class="venture-main-card">
+    <div class="venture-main-left">
+      <div class="venture-main-num">Venture 02</div>
+      <div class="venture-main-name">SAME Housing</div>
+      <div class="venture-main-full">Property &amp; Housing Services</div>
+      <p class="venture-main-desc">SAME Housing is the property arm of the SAME Group, delivering high-quality housing solutions in the UK. Built on the same principles of integrity and excellence that define the wider group.</p>
+      <a href="#contact" class="btn-primary" style="margin-top:0.5rem;">Get in Touch →</a>
+    </div>
+    <div class="venture-main-right" style="background:var(--purple-deep);">
+      <div class="venture-services-label" style="color:rgba(255,255,255,0.4);">What We Do</div>
+      <div class="venture-services-grid">
+        <div class="service-item" style="border-color:rgba(255,255,255,0.15);">
+          <div class="service-name" style="color:#fff;">Property Development</div>
+          <p class="service-desc" style="color:rgba(255,255,255,0.4);">Developing quality residential properties that meet the needs of modern communities across the UK.</p>
+        </div>
+        <div class="service-item" style="border-color:rgba(255,255,255,0.15);">
+          <div class="service-name" style="color:#fff;">Housing Management</div>
+          <p class="service-desc" style="color:rgba(255,255,255,0.4);">Professional management of residential portfolios with a focus on tenant satisfaction and long-term value.</p>
+        </div>
+        <div class="service-item" style="border-color:rgba(255,255,255,0.15);">
+          <div class="service-name" style="color:#fff;">Lettings &amp; Sales</div>
+          <p class="service-desc" style="color:rgba(255,255,255,0.4);">End-to-end lettings and sales services delivered with transparency and care.</p>
+        </div>
+        <div class="service-item" style="border-color:rgba(255,255,255,0.15);">
+          <div class="service-name" style="color:#fff;">Investment Advisory</div>
+          <p class="service-desc" style="color:rgba(255,255,255,0.4);">Guiding investors through the UK property market with insight and rigour.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  </div><!-- end ventures flex -->
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="story">
+  <div class="about-left">
+    <span class="about-eyebrow">Our Story</span>
+    <h2 class="about-title">A Group Built on<br /><em>Purpose &amp; Precision</em></h2>
+    <p class="about-body">
+      SAME Holding Co was established to bring together a family of ventures united by a shared commitment: that institutions across South Asia and the MENA region deserve world-class standards, and that the professionals within them deserve world-class support.
+    </p>
+    <p class="about-body">
+      Headquartered in London, we combine British rigour with deep regional knowledge — building ventures built to last and designed to lead.
+    </p>
+    <a href="#contact" class="about-cta">Contact Us</a>
+  </div>
+  <div class="about-right">
+    <div class="value-item">
+      <div class="value-title">Integrity First</div>
+      <p class="value-text">Every venture we build is held to the same standard of transparency and ethical conduct that underpins the SAME name.</p>
+    </div>
+    <div class="value-item">
+      <div class="value-title">Excellence in Execution</div>
+      <p class="value-text">From CPD certification to strategic advisory, we deliver outputs that meet international benchmarks and create lasting impact.</p>
+    </div>
+    <div class="value-item">
+      <div class="value-title">Regional Expertise</div>
+      <p class="value-text">Deep relationships and hard-won knowledge across South Asia and the MENA region inform everything we do.</p>
+    </div>
+    <div class="value-item">
+      <div class="value-title">People-Centred</div>
+      <p class="value-text">Our ventures exist to empower professionals — the doctors, nurses, paramedics, and leaders who serve their communities every day.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PILLARS -->
+<section class="pillars-section" id="pillars">
+  <p class="section-label">How We Operate</p>
+  <h2 class="section-title">Four Pillars of the SAME Group</h2>
+  <p class="section-subtitle">Our holding structure gives each venture the independence to excel, while sharing the resources and values of the wider group.</p>
+  <div class="pillars-grid">
+    <div class="pillar-card">
+      <div class="pillar-num">01</div>
+      <div class="pillar-title">Purposeful Ventures</div>
+      <p class="pillar-text">We only build and invest in ventures aligned with our core mission — raising standards across research, training, and healthcare. Every company in the portfolio has a clear reason to exist.</p>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-num">02</div>
+      <div class="pillar-title">Long-Term Thinking</div>
+      <p class="pillar-text">We are not a short-term investor. We build relationships, systems, and organisations designed to last — prioritising impact over immediate returns.</p>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-num">03</div>
+      <div class="pillar-title">Expert Teams</div>
+      <p class="pillar-text">Each venture is led by sector specialists who bring lived expertise, academic rigour, and genuine passion. Our people are the foundation of everything we do.</p>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-num">04</div>
+      <div class="pillar-title">Global Reach, Local Insight</div>
+      <p class="pillar-text">Being UK-based gives us international credibility. Our networks across South Asia and MENA give us the context to deploy that credibility effectively.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo-wrap">
+        <svg width="32" height="32" viewBox="0 0 42 42" fill="none">
+          <circle cx="21" cy="15" r="4" fill="rgba(255,255,255,0.5)"/>
+          <path d="M13 34 Q13 26 21 26 Q29 26 29 34" stroke="rgba(255,255,255,0.5)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <circle cx="10" cy="12" r="1.5" fill="rgba(255,255,255,0.3)"/>
+          <circle cx="32" cy="12" r="1.5" fill="rgba(255,255,255,0.3)"/>
+          <circle cx="21" cy="6"  r="1.5" fill="rgba(255,255,255,0.3)"/>
+          <circle cx="8"  cy="22" r="1.2" fill="rgba(255,255,255,0.2)"/>
+          <circle cx="34" cy="22" r="1.2" fill="rgba(255,255,255,0.2)"/>
+        </svg>
+        <div>
+          <div class="footer-brand-title">SAME Holding</div>
+          <div class="footer-brand-sub">sameholding.co.uk</div>
+        </div>
+      </div>
+      <p class="footer-desc">A UK-based holding company stewarding purposeful ventures in research, training, and healthcare across South Asia and the MENA region.</p>
+      <address class="footer-address">
+        35 Berkeley Square<br />
+        London W1J 5BF<br />
+        United Kingdom
+      </address>
+    </div>
+    <div>
+      <div class="footer-col-title">Ventures</div>
+      <ul class="footer-links">
+        <li><a href="https://samerps.com" target="_blank" rel="noopener">SAME RPS ↗</a></li>
+        <li><a href="#">SAME Housing</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <ul class="footer-links">
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#pillars">Our Pillars</a></li>
+        <li><a href="#">Meet the Team</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Connect</div>
+      <ul class="footer-links">
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="https://www.instagram.com/srpsuk" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.youtube.com/@SAMERPSUK" target="_blank" rel="noopener">YouTube</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 SAME Holding Co. All rights reserved. sameholding.co.uk</span>
+    <div class="footer-social">
+      <a href="https://www.instagram.com/srpsuk" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.youtube.com/@SAMERPSUK" target="_blank" rel="noopener">YouTube</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
